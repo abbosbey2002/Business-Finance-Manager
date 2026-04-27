@@ -1,0 +1,44 @@
+# Production override.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  app:
+    build:
+      args:
+        UID: 1000
+        GID: 1000
+    environment:
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: 0
+      APP_ENV: production
+      APP_DEBUG: "false"
+    volumes: !reset []
+    restart: unless-stopped
+
+  nginx:
+    volumes: !override
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+  postgres:
+    ports: !reset []
+    restart: unless-stopped
+
+  redis:
+    ports: !reset []
+    restart: unless-stopped
+
+  queue:
+    volumes: !reset []
+    restart: unless-stopped
+
+  scheduler:
+    volumes: !reset []
+    restart: unless-stopped
+
+  # Dev-only services — disabled in prod
+  node:
+    profiles: ["donotstart"]
+  mailpit:
+    profiles: ["donotstart"]
+  adminer:
+    profiles: ["donotstart"]

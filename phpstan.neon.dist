@@ -1,0 +1,30 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - Modules
+        - config
+        - database
+        - routes
+
+    level: 8
+
+    excludePaths:
+        - vendor
+        - storage
+        - bootstrap/cache
+        - public
+        - resources/dashboard-template
+        - Modules/*/Resources
+        - tests
+        - app/Console/Kernel.php
+
+    checkMissingIterableValueType: true
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        # Eloquent magic — covered by ide-helper / generic templates in v3+
+        - identifier: missingType.iterableValue
+          path: Modules/*/Database/Factories/*
