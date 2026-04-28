@@ -140,4 +140,4 @@ A few open questions remain in [`docs/QUESTIONS.md`](docs/QUESTIONS.md). Default
 
 ## Phase status
 
-Tracked at the top of [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md). Currently: **Phase 1 — Foundation & Docker** is in progress.
+Tracked at the top of [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md). Currently: **Phases 1, 3, 4, 6** complete (2026-04-27) — Docker stack, DB schema, core domain (Auth/Company/Category/Transaction/Analytics), dashboard UI (Overview/Transactions/Analytics/Categories/Settings) wired with auth. Next up: **Phase 5 — Telegram Bot + AI**, then **Phase 7 — Forecast (bonus)**, then **Phase 8 — Hardening**.

@@ -54,20 +54,20 @@ Cross-module rules:
 
 ---
 
-### Phase 1 — Foundation & Docker
+### Phase 1 — Foundation & Docker *(complete 2026-04-27)*
 
-- [ ] Move `claude.MD` → `docs/SPEC.md`; create new authoritative `CLAUDE.md` at root
-- [ ] Initialize git repo, `.gitignore`, `.gitattributes`
-- [ ] Laravel 12 fresh install in `app/` working tree (kept at project root, standard Laravel layout)
-- [ ] Add `nwidart/laravel-modules`, Pest, Larastan, Pint, Telescope (dev), Telegram Bot SDK, OpenAI PHP client (no Reverb — see ADR-0010)
-- [ ] Wire TailAdmin: copy `resources/dashboard-template/tailadmin/src/css/style.css` and `js/index.js` (+ `js/components/`) into Laravel `resources/css/` and `resources/js/`; configure Vite + Tailwind 4 + `@tailwindcss/forms`
-- [ ] Multi-stage `Dockerfile` (composer → node → php-fpm slim, non-root)
-- [ ] `docker-compose.yml`: app, nginx, postgres, redis, queue, scheduler, node (Vite), mailpit, adminer (no reverb — ADR-0010)
-- [ ] `docker-compose.prod.yml` override
-- [ ] `docker/nginx/default.conf`, `docker/php/{php.ini, www.conf}`, `docker/postgres/init.sql`
-- [ ] `Makefile` with all convenience targets
-- [ ] `.env.example` — every variable documented
-- [ ] **Quality gate:** `make up` → app returns 200 at `http://localhost`
+- [x] Move `claude.MD` → `docs/SPEC.md`; create new authoritative `CLAUDE.md` at root
+- [x] Initialize git repo, `.gitignore`, `.gitattributes`
+- [x] Laravel 12 fresh install in `app/` working tree (kept at project root, standard Laravel layout)
+- [x] Add `nwidart/laravel-modules`, Pest 3, Larastan 3, Pint, Telescope (dev), Telegram Bot SDK, OpenAI PHP client (no Reverb — ADR-0010)
+- [x] Wire TailAdmin: copied `style.css` and `index.js` (+ `components/`) into Laravel `resources/{css,js}`; Vite + Tailwind 4 + `@tailwindcss/forms`
+- [x] Multi-stage `Dockerfile` (composer → node → php-fpm:8.4-alpine, non-root `app` user)
+- [x] `docker-compose.yml`: app, nginx, postgres, redis, queue, scheduler, node, mailpit, adminer
+- [x] `docker-compose.prod.yml` override
+- [x] `docker/nginx/default.conf`, `docker/php/{php.ini, www.conf}`, `docker/postgres/init.sql`
+- [x] `Makefile` with all convenience targets
+- [x] `.env.example` — every variable documented (app, db, redis, OpenAI, Telegram, FX, Forecast)
+- [x] **Quality gate:** `make up` → all 8 services healthy; `GET /` and `GET /up` return 200
 
 ### Phase 2 — `.claude/` Configuration
 

@@ -4,6 +4,15 @@ layer(base);
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 
+/* Tailwind v4 only auto-scans the directory of this CSS file. The dashboard
+   Blade views and components live under Modules/, so we register them as
+   extra source roots — otherwise classes like text-emerald-600, text-gray-900,
+   bg-rose-50 used only by Modules/ Blade files get tree-shaken out of the
+   final stylesheet. */
+@source "../../Modules";
+@source "../views";
+@source "../js";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {

@@ -1,0 +1,9 @@
+{
+    "Auth": true,
+    "Company": true,
+    "Category": true,
+    "Transaction": true,
+    "Analytics": true,
+    "Ai": true,
+    "Dashboard": true
+}

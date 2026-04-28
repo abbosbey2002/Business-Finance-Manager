@@ -19,9 +19,9 @@ parameters:
         - resources/dashboard-template
         - Modules/*/Resources
         - tests
-        - app/Console/Kernel.php
+        - Modules/*/tests
+        - app/Console/Kernel.php (?)
 
-    checkMissingIterableValueType: true
     reportUnmatchedIgnoredErrors: false
 
     ignoreErrors:
