@@ -1,0 +1,11 @@
+{
+    "name": "Forecast",
+    "alias": "forecast",
+    "description": "Cash-flow projection, recurring-transaction detection, and threshold breach alerts.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Forecast\\Providers\\ForecastServiceProvider"
+    ],
+    "files": []
+}

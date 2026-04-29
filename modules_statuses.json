@@ -5,5 +5,7 @@
     "Transaction": true,
     "Analytics": true,
     "Ai": true,
+    "Bot": true,
+    "Forecast": true,
     "Dashboard": true
 }

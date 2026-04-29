@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/forecast",
+    "description": "Cash-flow forecast module.",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Forecast\\": "app/",
+            "Modules\\Forecast\\Database\\Factories\\": "database/factories/",
+            "Modules\\Forecast\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Forecast\\Tests\\": "tests/"
+        }
+    }
+}

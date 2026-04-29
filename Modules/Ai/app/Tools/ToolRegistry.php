@@ -7,6 +7,7 @@ namespace Modules\Ai\Tools;
 use Illuminate\Contracts\Container\Container;
 use Modules\Ai\Services\AnswerGenerator\OpenAiAnswerGenerator;
 use Modules\Analytics\Services\Contracts\AnalyticsService;
+use Modules\Forecast\Services\Contracts\ForecastService;
 use Modules\Transaction\Services\Contracts\TransactionService;
 
 /**
@@ -28,12 +29,15 @@ final class ToolRegistry
         $analytics = $container->make(AnalyticsService::class);
         /** @var TransactionService $transactions */
         $transactions = $container->make(TransactionService::class);
+        /** @var ForecastService $forecasts */
+        $forecasts = $container->make(ForecastService::class);
 
         return self::fromList([
             new GetTotalTool($analytics),
             new BreakdownTool($analytics),
             new ComparePeriodsTool($analytics),
             new ListTransactionsTool($transactions),
+            new ForecastOutlookTool($forecasts),
         ]);
     }
 

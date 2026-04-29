@@ -19,6 +19,7 @@ use Modules\Transaction\Models\Transaction;
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property string|null $phone
  * @property string|null $telegram_id
  * @property bool $two_factor_enabled
  * @property string $language
@@ -36,6 +37,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'password',
         'telegram_id',
         'two_factor_enabled',

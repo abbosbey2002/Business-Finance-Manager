@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\Cache;
 use Modules\Ai\Services\AnswerGenerator\OpenAiAnswerGenerator;
 use Modules\Ai\Services\Contracts\AnswerGenerator;
 use Modules\Ai\Services\Contracts\IntentClassifier;
+use Modules\Ai\Services\Contracts\ReceiptVision;
 use Modules\Ai\Services\Contracts\TranscriptionService;
 use Modules\Ai\Services\IntentClassifier\OpenAiIntentClassifier;
+use Modules\Ai\Services\ReceiptVision\OpenAiReceiptVision;
 use Modules\Ai\Services\Transcription\WhisperClient;
 use Modules\Ai\Support\BudgetGuard;
 use Modules\Ai\Tools\ToolRegistry;
@@ -63,6 +65,15 @@ class AiServiceProvider extends ModuleServiceProvider
                 openai: $app->make(ClientContract::class),
                 budget: $app->make(BudgetGuard::class),
                 model: (string) config('ai.chat_model', 'gpt-4o-mini'),
+            );
+        });
+
+        $this->app->bind(ReceiptVision::class, function ($app): OpenAiReceiptVision {
+            return new OpenAiReceiptVision(
+                openai: $app->make(ClientContract::class),
+                budget: $app->make(BudgetGuard::class),
+                model: (string) config('ai.chat_model', 'gpt-4o-mini'),
+                maxBytes: (int) config('ai.whisper_max_bytes', 25 * 1024 * 1024),
             );
         });
 

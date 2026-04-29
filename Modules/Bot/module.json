@@ -1,0 +1,11 @@
+{
+    "name": "Bot",
+    "alias": "bot",
+    "description": "Telegram bot: webhook, conversation state, and handlers for voice/text/photo finance input.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Bot\\Providers\\BotServiceProvider"
+    ],
+    "files": []
+}

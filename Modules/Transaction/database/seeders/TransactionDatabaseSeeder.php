@@ -15,7 +15,10 @@ class TransactionDatabaseSeeder extends Seeder
     public function run(): void
     {
         /** @var User|null $owner */
-        $owner = User::query()->where('email', 'owner@demo.uz')->first();
+        $owner = User::query()
+            ->where('phone', '+998994288038')
+            ->orWhere('email', 'owner@demo.uz')
+            ->first();
         if ($owner === null || $owner->current_company_id === null) {
             return;
         }

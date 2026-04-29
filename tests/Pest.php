@@ -44,6 +44,10 @@ pest()
         __DIR__.'/../Modules/Analytics/tests/Unit',
         __DIR__.'/../Modules/Ai/tests/Feature',
         __DIR__.'/../Modules/Ai/tests/Unit',
+        __DIR__.'/../Modules/Bot/tests/Feature',
+        __DIR__.'/../Modules/Bot/tests/Unit',
+        __DIR__.'/../Modules/Forecast/tests/Feature',
+        __DIR__.'/../Modules/Forecast/tests/Unit',
     );
 
 /*

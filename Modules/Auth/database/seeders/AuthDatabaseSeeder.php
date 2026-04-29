@@ -12,15 +12,28 @@ class AuthDatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $defaults = [
+            'language' => 'uz',
+            'timezone' => 'Asia/Tashkent',
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
+        ];
+
         User::query()->updateOrCreate(
-            ['email' => 'owner@demo.uz'],
+            ['email' => ''],
             [
+                ...$defaults,
                 'name' => 'Demo Owner',
-                'password' => Hash::make('password'),
-                'language' => 'uz',
                 'phone' => '+998994288038',
-                'timezone' => 'Asia/Tashkent',
-                'email_verified_at' => now(),
+            ],
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'accountant@demo.uz'],
+            [
+                ...$defaults,
+                'name' => 'Demo Accountant',
+                'phone' => '+998901234567',
             ],
         );
     }
